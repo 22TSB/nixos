@@ -11,7 +11,7 @@ let
 
     git = "git";
 
-    picom = "picom";
+    # picom = "picom";
     rofi = "rofi";
 
     hypr = "hypr";
