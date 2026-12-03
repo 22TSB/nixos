@@ -9,7 +9,7 @@
 --   <leader>th  hide
 --   <leader>tu  unhide
 
-local M = { enabled = true }
+local M = { enabled = false }
 local ctx_buf, ctx_win
 
 local CONTEXT_TYPES = {
@@ -41,23 +41,38 @@ local function close_ctx()
 end
 
 local function update_ctx()
-    if not M.enabled then close_ctx() return end
+    if not M.enabled then
+        close_ctx()
+        return
+    end
 
     local bufnr = vim.api.nvim_get_current_buf()
     local node = vim.treesitter.get_node()
-    if not node then close_ctx() return end
+    if not node then
+        close_ctx()
+        return
+    end
 
     while node and not CONTEXT_TYPES[node:type()] do
         node = node:parent()
     end
-    if not node then close_ctx() return end
+    if not node then
+        close_ctx()
+        return
+    end
 
     local sr = node:start()
     local top_visible = vim.fn.line("w0") - 1
-    if sr >= top_visible then close_ctx() return end
+    if sr >= top_visible then
+        close_ctx()
+        return
+    end
 
     local lines = vim.api.nvim_buf_get_lines(bufnr, sr, sr + 1, false)
-    if #lines == 0 then close_ctx() return end
+    if #lines == 0 then
+        close_ctx()
+        return
+    end
 
     if not ctx_buf or not vim.api.nvim_buf_is_valid(ctx_buf) then
         ctx_buf = vim.api.nvim_create_buf(false, true)
