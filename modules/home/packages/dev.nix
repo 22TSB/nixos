@@ -42,5 +42,13 @@
     # git
     lazygit
     git-lfs
+
+    # python pip
+    (pkgs.python3.withPackages (ps: with ps; [
+      pip
+      requests
+      numpy
+      pandas
+    ]))
   ];
 }
