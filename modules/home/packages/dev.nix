@@ -32,8 +32,6 @@
     nodejs
     lua51Packages.luarocks
     nasm
-    python3
-    python313Packages.debugpy
 
     # nix tooling
     nil
@@ -45,6 +43,7 @@
 
     # python pip
     (pkgs.python3.withPackages (ps: with ps; [
+      debugpy
       pip
       requests
       numpy
