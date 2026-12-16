@@ -4,6 +4,8 @@
   home.packages = with pkgs; [
     rofi
     xwallpaper
+    scrot
+    xclip
     waybar
     hyprpaper
     wl-clipboard

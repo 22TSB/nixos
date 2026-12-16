@@ -117,6 +117,7 @@ myKeys =
     ("<XF86AudioRaiseVolume>", spawn "pactl set-sink-volume @DEFAULT_SINK@ +3%")
   , ("<XF86AudioLowerVolume>", spawn "pactl set-sink-volume @DEFAULT_SINK@ -3%")
   , ("<XF86AudioMute>", spawn "pactl set-sink-mute @DEFAULT_SINK@ toggle")
+  , ("M-S", spawn "scrot -s - | xclip -selection clipboard -t image/png -i")
   ]
     ++
     -- Standard TAGKEYS behavior (Mod+# to view, Mod+Shift+# to move)
